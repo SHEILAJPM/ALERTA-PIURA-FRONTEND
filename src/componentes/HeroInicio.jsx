@@ -49,6 +49,8 @@ function Agua({ porcentaje }) {
 // prealerta o alerta roja (dato en vivo de /api/sensores/estado) y el nivel
 // del sensor que la persona eligió.
 function HeroInicio({ estadoSensores, cargandoEstado, lectura, sensorActivo, selectorSensor }) {
+  // "en_linea" viene del estado en vivo (no del catálogo de sensores).
+  const enVivo = estadoSensores?.find((s) => s.codigo === sensorActivo?.codigo)?.en_linea;
   const sensores = estadoSensores ?? [];
   const activas = sensores.filter((s) =>
     ["prealerta", "alerta_roja"].includes(s.ultima_lectura?.estado)
@@ -137,7 +139,25 @@ function HeroInicio({ estadoSensores, cargandoEstado, lectura, sensorActivo, sel
           </span>
           <span className="min-w-0 flex-1">
             <b className="block text-[14px] truncate">{sensorActivo?.nombre ?? "Río Piura"}</b>
-            <small className="text-xs text-white/75">
+            <small className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-white/75">
+              {enVivo !== undefined && (
+                // Deja ver de un vistazo que el sensor está mandando datos (en
+                // la feria parecía "dormido" aunque llegaban lecturas).
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide"
+                  style={{
+                    backgroundColor: enVivo ? "rgba(46,125,50,0.35)" : "rgba(198,40,40,0.45)",
+                    color: "#fff",
+                  }}
+                >
+                  <span
+                    className={enVivo ? "pa-vivo w-1.5 h-1.5 rounded-full" : "w-1.5 h-1.5 rounded-full"}
+                    style={{ backgroundColor: enVivo ? "#7ee2a8" : "#ffb4ab", color: "#7ee2a8" }}
+                    aria-hidden="true"
+                  />
+                  {enVivo ? "Sensor conectado" : "Sin señal"}
+                </span>
+              )}
               {haceCuanto(lectura?.medido_en) ?? "Esperando la primera lectura"}
             </small>
           </span>
