@@ -327,23 +327,36 @@ function TarjetaTramo({ tramo, indice, simulacion, t }) {
           ["Nivel", punto?.nivel, unidades.nivel_unidad ?? "m"],
           ["Caudal", punto?.caudal, unidades.caudal_unidad ?? "m³/s"],
           ["Área", punto?.area, unidades.area_unidad ?? "m²"],
-        ].map(([etiqueta, valor, unidad]) => (
-          <div
-            key={etiqueta}
-            className="rounded-2xl py-2"
-            style={{ backgroundColor: "var(--color-surface-alt)" }}
-          >
-            <dt className="text-[11px] font-semibold" style={{ color: "var(--color-text-muted)" }}>
-              {etiqueta}
-            </dt>
-            <dd className="font-mono-data text-[15px] font-extrabold" style={{ color: "var(--color-title)" }}>
-              {formatoNumero(valor, etiqueta === "Área" ? 0 : 2)}
-            </dd>
-            <dd className="text-[10.5px]" style={{ color: "var(--color-text-muted)" }}>
-              {unidad}
-            </dd>
-          </div>
-        ))}
+        ]
+          .map(([etiqueta, valor, unidad]) =>
+            // Áreas de millones de m² no caben en la tarjeta: se muestran en hectáreas.
+            etiqueta === "Área" && (unidad === "m2" || unidad === "m²") && Number(valor) >= 10000
+              ? [etiqueta, Number(valor) / 10000, "ha"]
+              : [etiqueta, valor, unidad]
+          )
+          .map(([etiqueta, valor, unidad]) => (
+            <div
+              key={etiqueta}
+              className="rounded-2xl py-2"
+              style={{ backgroundColor: "var(--color-surface-alt)" }}
+            >
+              <dt className="text-[11px] font-semibold" style={{ color: "var(--color-text-muted)" }}>
+                {etiqueta}
+              </dt>
+              <dd
+                className="font-mono-data text-[15px] font-extrabold"
+                style={{ color: "var(--color-title)" }}
+              >
+                {formatoNumero(
+                  valor,
+                  etiqueta === "Área" && unidad !== "ha" ? 0 : etiqueta === "Área" ? 1 : 2
+                )}
+              </dd>
+              <dd className="text-[10.5px]" style={{ color: "var(--color-text-muted)" }}>
+                {unidad}
+              </dd>
+            </div>
+          ))}
       </dl>
     </article>
   );
@@ -494,9 +507,9 @@ function FichaNino2017() {
         Basado en un hecho real
       </p>
       <p>
-        El 27 de marzo de 2017 el río Piura llegó a <strong>3 468 m³/s</strong>, el caudal más alto registrado
-        en la ciudad (en 1998 fueron 3 367 m³/s). Se desbordó en el centro y el agua llegó hasta la Plaza de
-        Armas.
+        El 27 de marzo de 2017 el río Piura llegó a <strong>3 468 m³/s</strong> y se desbordó en el centro: el
+        agua llegó hasta la Plaza de Armas. En 1998 había superado los 4 400 m³/s, pero en 2017 bastó menos
+        caudal porque el cauce ya no soporta lo mismo (está colmatado).
       </p>
       <p>
         <strong>Dato real:</strong> el pico de caudal. <strong>Supuestos:</strong> el río ya venía crecido, el
@@ -504,8 +517,8 @@ function FichaNino2017() {
         está calibrado: muestra cómo se comporta una crecida así, no qué calles exactas se inundaron.
       </p>
       <p style={{ color: "var(--color-text-muted)" }}>
-        Fuentes: J. Reyes, LACCEI 2020 (caudal en la presa Los Ejidos); SENAMHI (1998, estación Sánchez
-        Cerro).
+        Fuentes: J. Reyes, LACCEI 2020 (caudal de 2017 en la presa Los Ejidos); Mongabay, 2017 (caudal de
+        1998).
       </p>
     </div>
   );

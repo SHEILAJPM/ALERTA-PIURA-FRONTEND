@@ -34,8 +34,8 @@ export const UMBRAL_PREALERTA = 2.5;
 export const UMBRAL_ALERTA = 3.8;
 
 // Caudal máximo del río Piura el 27 de marzo de 2017 (Niño Costero), medido
-// en la presa Los Ejidos: 3 468 m3/s (Reyes, LACCEI 2020). Es el récord en la
-// ciudad; en 1998 fueron 3 367 m3/s en la estación Sánchez Cerro.
+// en la presa Los Ejidos: 3 468 m3/s (Reyes, LACCEI 2020). En 1998 superó los
+// 4 400 m3/s, pero en 2017 se desbordó con menos caudal por la colmatación del cauce.
 export const CAUDAL_PICO_2017 = 3468;
 
 // caudalPico > 0: la crecida llega desde la cuenca alta como una onda
