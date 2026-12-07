@@ -1,9 +1,8 @@
 # 💻 PIURA ALERTA — Dashboard de Mando, Control & Monitoreo Hidrológico
 
-## 👥 Integrantes
+## 👤 Autora
 
-- **Sheila Jacqueline Principe Merino** — Lead Hardware IoT & Backend Engineer
-- **Adrian Steven Juarez Panta** — Lead Frontend UI/UX & Structural Engineer
+- **Sheila Jacqueline Principe Merino** — Hardware IoT, Backend y Frontend (única colaboradora)
 
 ## 📝 Descripción
 
